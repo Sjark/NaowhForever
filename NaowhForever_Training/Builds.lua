@@ -11,6 +11,7 @@ local Changed = Training.Changed
 local BUILD_PREFIX = "!NFB1!"
 local MAX_POINTS = C.MAX_POINTS
 local LEVEL, SPELL = C.ENTRY_LEVEL, C.ENTRY_SPELL
+local PRIMARY_SPEC, SECONDARY_SPEC = 1, 2
 local MAX_SKIPS = 1000
 local ROW_POINTS = 5
 local NODE_SPELL, NODE_RANKS, NODE_ROW, NODE_COLUMN, NODE_NEEDS = C.NODE_SPELL, C.NODE_RANKS, C.NODE_ROW, C.NODE_COLUMN, 6
@@ -395,14 +396,14 @@ Training.BuildKey = BuildKey
 
 local function FollowSlot()
     local getGroup = C_SpecializationInfo and C_SpecializationInfo.GetActiveSpecGroup
-    local group = 1
+    local group = PRIMARY_SPEC
     if getGroup then group = getGroup() end
-    if group ~= 1 and group ~= 2 then return nil end
+    if group ~= PRIMARY_SPEC and group ~= SECONDARY_SPEC then return nil end
 
     local guid = UnitGUID("player")
     if not guid then return pendingFollow, group, group end
     local follows = Characters("trainingFollow")
-    if group == 2 then return follows, guid .. ":2", group end
+    if group == SECONDARY_SPEC then return follows, guid .. ":" .. group, group end
     if follows[guid] == nil then
         local legacy = follows[CharKey()]
         local _, _, classID = UnitClass("player")
