@@ -41,7 +41,7 @@ local function Fixture(o)
         wipe = function(t) for k in pairs(t) do t[k] = nil end end,
         GetClassInfo = function(id) return ({ [1] = "Warrior", [8] = "Mage" })[id] end,
         C_SpecializationInfo = { GetActiveSpecGroup = o.getGroup or function() return 1 end,
-            GetCombatConfigIDForSpecGroup = o.getCombatConfig },
+            GetCombatConfigIDForSpecGroup = o.getCombatConfig or function() return o.config end },
         C_ClassTalents = { GetActiveConfigID = function() return o.config end },
         C_Traits = {
             GetNodeInfo = function(_, node)

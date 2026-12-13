@@ -395,9 +395,7 @@ end
 Training.BuildKey = BuildKey
 
 local function FollowSlot()
-    local getGroup = C_SpecializationInfo and C_SpecializationInfo.GetActiveSpecGroup
-    local group = PRIMARY_SPEC
-    if getGroup then group = getGroup() end
+    local group = C_SpecializationInfo.GetActiveSpecGroup()
     if group ~= PRIMARY_SPEC and group ~= SECONDARY_SPEC then return nil end
 
     local guid = UnitGUID("player")
@@ -459,8 +457,7 @@ end
 
 local function ActiveFollowConfig(group)
     local config = C_ClassTalents.GetActiveConfigID()
-    local getCombatConfig = C_SpecializationInfo and C_SpecializationInfo.GetCombatConfigIDForSpecGroup
-    if not config or (getCombatConfig and getCombatConfig(group) ~= config) then return nil end
+    if not config or C_SpecializationInfo.GetCombatConfigIDForSpecGroup(group) ~= config then return nil end
     return config
 end
 
